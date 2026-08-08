@@ -1,0 +1,297 @@
+/* ==========================================================================
+   WheelMart — Layouts: navbar, footer, page headers, grids
+   ========================================================================== */
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  background: var(--wm-navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--navbar-height);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Circular WheelMart car icon shown beside the "WheelMart" wordmark.
+   The artwork already carries its own red/white circle, so the tile no
+   longer needs the solid red background it used with the old inline SVG. */
+.brand__mark {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.brand em { font-style: normal; color: var(--wm-red); }
+
+/* Owner-provided logo in the navbar (left corner). The black background
+   melts into the navy bar via screen blending. */
+.brand__logo {
+  height: 54px;
+  width: auto;
+  /* Logo PNG is genuinely transparent — no blend hack required. */
+}
+
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.navbar__links a {
+  position: relative;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding-block: 6px;
+  transition: color var(--speed-fast) var(--ease);
+}
+
+.navbar__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--wm-red);
+  transition: width var(--speed-base) var(--ease);
+}
+
+.navbar__links a:hover,
+.navbar__links a.is-active {
+  color: #fff;
+}
+
+.navbar__links a:hover::after,
+.navbar__links a.is-active::after {
+  width: 100%;
+}
+
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+}
+
+.navbar__toggle span {
+  display: block;
+  height: 2.5px;
+  width: 100%;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform var(--speed-base) var(--ease), opacity var(--speed-base) var(--ease);
+}
+
+.navbar__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.navbar__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.navbar__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* ── Footer ─────────────────────────────────────────────────── */
+
+.site-footer {
+  background: var(--wm-navy-deep);
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+  gap: var(--space-7);
+  padding-block: var(--space-8);
+}
+
+.footer-brand .brand { font-size: 1.3rem; margin-bottom: var(--space-3); }
+.footer-brand p { font-size: 0.92rem; max-width: 34ch; }
+
+/* Owner-provided logo: its black background melts into the dark footer */
+.footer-logo {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: var(--space-3);
+}
+
+.footer-tagline {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-weight: 700;
+  color: var(--wm-red);
+  letter-spacing: 0.04em;
+}
+
+.site-footer h4 {
+  color: #fff;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-4);
+}
+
+.footer-links li { margin-bottom: var(--space-2); }
+.footer-links a {
+  font-size: 0.92rem;
+  transition: color var(--speed-fast) var(--ease), padding-left var(--speed-fast) var(--ease);
+}
+.footer-links a:hover { color: #fff; padding-left: 4px; }
+
+.footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  font-size: 0.92rem;
+}
+.footer-contact svg { flex-shrink: 0; margin-top: 3px; color: var(--wm-red); }
+.footer-contact a:hover { color: #fff; }
+
+.footer-social {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition: background-color var(--speed-fast) var(--ease), transform var(--speed-fast) var(--ease);
+}
+
+.footer-social a:hover { background: var(--wm-red); transform: translateY(-3px); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-block: var(--space-4);
+  font-size: 0.85rem;
+}
+
+.footer-bottom .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.footer-credit { color: #fff; font-weight: 600; }
+
+/* ── Page header band (inner pages) ─────────────────────────── */
+
+.page-header {
+  background:
+    radial-gradient(900px 300px at 85% -60%, rgba(230, 57, 70, 0.28), transparent 65%),
+    var(--wm-navy);
+  color: #fff;
+  padding-block: var(--space-8);
+}
+
+.page-header h1 {
+  color: #fff;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: var(--space-2);
+  max-width: 60ch;
+}
+
+.page-header .crumb {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wm-red);
+  font-weight: 700;
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+/* ── Section bands ──────────────────────────────────────────── */
+
+.band--surface { background: var(--wm-surface); }
+
+.band--cta {
+  background:
+    radial-gradient(700px 260px at 15% 120%, rgba(230, 57, 70, 0.32), transparent 60%),
+    var(--wm-navy);
+  color: #fff;
+  text-align: center;
+  padding-block: var(--space-8);
+}
+
+.band--cta h2 { color: #fff; margin-bottom: var(--space-2); }
+.band--cta p { color: rgba(255, 255, 255, 0.78); margin-bottom: var(--space-5); }
+
+/* ── Generic content grids ──────────────────────────────────── */
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Body layout: sticky footer at bottom even on short pages */
+body { display: flex; flex-direction: column; }
+main { flex: 1; }

@@ -1,0 +1,142 @@
+/* ============================================================================
+   WheelMart — Premium loading screen (splash)
+   Full-screen overlay shown while the page loads, then faded out.
+   Self-contained: one stylesheet + one script, no layout impact on the site.
+   ========================================================================== */
+
+.wm-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  /* Matches the site's navy so there is no colour flash on reveal. */
+  background: var(--wm-navy, #0f1e35);
+  /* Fade-out is driven by .is-hidden; opacity starts fully visible. */
+  opacity: 1;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.wm-splash.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Scroll lock while the splash is up. Removed with the overlay. */
+.wm-splash-lock { overflow: hidden; }
+
+/* ── Logo ───────────────────────────────────────────────────── */
+
+.wm-splash__logo {
+  width: min(300px, 68vw);
+  height: auto;
+  display: block;
+  /* Fade in and scale 95% -> 100%, then float gently. */
+  animation: wm-splash-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+             wm-splash-float 3.4s ease-in-out 0.7s infinite;
+  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.45));
+}
+
+@keyframes wm-splash-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wm-splash-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-7px) scale(1); }
+}
+
+/* ── Brand text ─────────────────────────────────────────────── */
+
+.wm-splash__text {
+  text-align: center;
+  /* Fades up slightly after the logo for a staggered, premium feel. */
+  animation: wm-splash-up 0.6s ease-out 0.25s both;
+}
+
+.wm-splash__name {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.wm-splash__name em {
+  font-style: normal;
+  color: var(--wm-red, #e0313f);
+}
+
+.wm-splash__tagline {
+  margin: 6px 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@keyframes wm-splash-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Loading indicator: thin progress bar ───────────────────── */
+
+.wm-splash__bar {
+  width: min(190px, 45vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  animation: wm-splash-up 0.6s ease-out 0.4s both;
+}
+
+.wm-splash__bar span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--wm-red, #e0313f);
+  animation: wm-splash-slide 1.15s ease-in-out infinite;
+}
+
+@keyframes wm-splash-slide {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .wm-splash { gap: var(--space-4); }
+  .wm-splash__name { font-size: 1.3rem; }
+  .wm-splash__tagline { font-size: 0.74rem; }
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────
+   Keep the splash (it still communicates loading) but drop the
+   non-essential float, slide and stagger animations. */
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-splash,
+  .wm-splash__logo,
+  .wm-splash__text,
+  .wm-splash__bar {
+    animation: none;
+  }
+
+  .wm-splash { transition: opacity 0.01ms linear, visibility 0.01ms linear; }
+
+  .wm-splash__bar span {
+    width: 100%;
+    animation: none;
+    opacity: 0.75;
+  }
+}

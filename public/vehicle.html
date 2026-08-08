@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vehicle details at WheelMart — full specifications, price and photos.">
+  <title>Vehicle Details — WheelMart</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/assistant.css">
+  <link rel="stylesheet" href="css/splash.css">
+  <script src="js/components/splash.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="container navbar__inner">
+        <a class="brand" href="index.html" aria-label="WheelMart — home">
+          <img class="brand__logo" src="assets/images/logo.png" alt="WheelMart — Powered by Qazi Motors">
+        </a>
+
+        <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="navbar__menu" id="navMenu">
+          <ul class="navbar__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="vehicles.html" class="is-active">Vehicles</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <a href="login.html" class="btn btn--primary btn--sm navbar__cta">Admin Login</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+
+        <!-- Loading state (visible until the API responds) -->
+        <div id="vehicleLoading" class="loading-region" role="status">
+          <div class="spinner"></div>
+          <p>Loading vehicle…</p>
+        </div>
+
+        <!-- Not-found state (bad or missing id) -->
+        <div id="vehicleNotFound" hidden>
+          <div class="state-panel">
+            <div class="state-panel__icon">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11"/><path d="M3.5 11h17a1 1 0 0 1 1 1v4.5a1 1 0 0 1-1 1H20"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+            </div>
+            <h3>Vehicle not found</h3>
+            <p>The vehicle you are looking for does not exist or is no longer listed.</p>
+            <a href="vehicles.html" class="btn btn--primary">Browse All Vehicles</a>
+          </div>
+        </div>
+
+        <!-- Details layout (populated by JS) -->
+        <div id="vehicleLayout" hidden>
+          <div class="details-grid">
+            <!-- ── Gallery: main image + thumbnails ──────────────
+                 Populated by vehicle-details.js. Clicking the main image or
+                 a thumbnail opens the shared WM.lightbox zoom viewer. -->
+            <div class="details-media">
+              <div class="gallery">
+                <div class="gallery__main" id="galleryMain">
+                  <button type="button" class="gallery__nav gallery__nav--prev" id="galleryPrev" aria-label="Previous image">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+                  <button type="button" class="gallery__nav gallery__nav--next" id="galleryNext" aria-label="Next image">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                  <span class="gallery__counter" id="galleryCounter"></span>
+                </div>
+                <div class="gallery__thumbs" id="galleryThumbs"></div>
+              </div>
+            </div>
+
+            <div class="details-info">
+              <span class="chip" id="detailsCategory"></span>
+              <h1 id="detailsTitle"></h1>
+              <p class="details-sub" id="detailsSub"></p>
+
+              <div class="mt-4">
+                <span class="price price--lg" id="detailsPrice"></span>
+                <span id="detailsStatus" class="badge badge--success">Available</span>
+              </div>
+
+              <!-- Specification tiles are generated so only the fields the
+                   admin actually filled in are shown. -->
+              <div class="spec-grid" id="specGrid"></div>
+
+              <div class="details-actions">
+                <button type="button" class="btn btn--primary" id="enquireBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                  Send Us Message
+                </button>
+                <a href="vehicles.html" class="btn btn--ghost">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                  Back to Vehicles
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── About this Vehicle ───────────────────────────── -->
+          <section class="details-block" id="aboutBlock" hidden>
+            <h2>About this Vehicle</h2>
+            <div class="details-desc" id="detailsAbout"></div>
+          </section>
+
+          <!-- ── Features ─────────────────────────────────────── -->
+          <section class="details-block" id="featuresBlock" hidden>
+            <h2>Features</h2>
+            <ul class="feature-tags" id="featureTags"></ul>
+          </section>
+
+          <!-- ── WheelMart Inspection Report ──────────────────── -->
+          <section class="details-block" id="inspectionBlock" hidden>
+            <div class="inspection-card">
+              <div class="inspection-card__head">
+                <h2>WheelMart Inspection Report</h2>
+                <div class="inspection-card__overall">
+                  <span>Overall Rating</span>
+                  <strong id="inspectionOverall"></strong>
+                </div>
+              </div>
+              <div class="inspection-card__bar-outer">
+                <div class="inspection-card__bar-inner" id="inspectionOverallBar"></div>
+              </div>
+              <div class="inspection-card__list" id="inspectionList"></div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark">
+            <img src="assets/images/brand-mark.png" alt="" aria-hidden="true">
+          </span>
+          <span>Wheel<em>Mart</em></span>
+        </a>
+        <img class="footer-logo" src="assets/images/logo.png" alt="WheelMart — Powered by Qazi Motors">
+        <p>A modern vehicle marketplace founded by Muhammad Zamran — proudly powered by Qazi Motors.</p>
+        <span class="footer-tagline">Buy. Sell. Drive.</span>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="vehicles.html">Vehicles</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Admin Login</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zamran.qaxi@gmail.com" target="_blank" rel="noopener">zamran.qaxi@gmail.com</a>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8A10.4 10.4 0 0 0 8.7 22.1c.5.1.7-.2.7-.5v-1.9c-2.9.6-3.5-1.3-3.5-1.3-.5-1.2-1.1-1.5-1.1-1.5-1-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.1 3.1.9.1-.7.4-1.1.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2 1.1-2.8-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.4.2 2.5.1 2.8.7.8 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.4 10.4 0 0 0 12 1.8z"/></svg>
+            <a href="https://github.com/muhammadzamran" target="_blank" rel="noopener">github.com/muhammadzamran</a>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8.1 18.7H5.2V9.7h2.9v9zM6.6 8.5a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zm12.1 10.2h-2.9v-4.4c0-1.1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3v4.5H9.7v-9h2.8v1.2h.1a3.1 3.1 0 0 1 2.8-1.5c3 0 3.5 2 3.5 4.5v4.8z"/></svg>
+            <a href="https://www.linkedin.com/in/muhammad-zamran-7a843a399" target="_blank" rel="noopener">Muhammad Zamran</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 WheelMart — Buy. Sell. Drive.</span>
+        <span class="footer-credit">Developed By Muhammad Zamran - 8673</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/api.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/validation.js"></script>
+  <script src="js/components/navbar.js"></script>
+  <script src="js/components/lightbox.js"></script>
+  <script src="js/components/enquiry-modal.js"></script>
+  <script src="js/pages/vehicle-details.js"></script>
+  <script src="js/data/assistant-intents.js"></script>
+  <script src="js/components/ai-assistant.js"></script>
+</body>
+</html>

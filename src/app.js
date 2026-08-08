@@ -1,0 +1,149 @@
+'use strict';
+
+/**
+ * Express application factory.
+ *
+ * Builds and configures the app WITHOUT listening — server.js handles that.
+ * Keeping these separate makes the app importable for testing (Phase 10).
+ *
+ * Middleware pipeline (order matters):
+ *   1. helmet            — security headers
+ *   2. cors              — frontend origin allowlist + cookies
+ *   3. body parsers      — JSON + urlencoded
+ *   4. express-session   — secure admin sessions
+ *   5. static /uploads   — uploaded vehicle images
+ *   6. static /public    — the frontend
+ *   7. routes            — mounted in Phase 5
+ *   8. 404 + errors      — JSON for /api/*, HTML-friendly otherwise
+ */
+
+const path = require('path');
+const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
+const session = require('express-session');
+const MySQLStore = require('express-mysql-session')(session);
+
+const env = require('./config/env');
+const categoriesRoutes = require('./routes/categories.routes');
+const vehiclesRoutes = require('./routes/vehicles.routes');
+const contactRoutes = require('./routes/contact.routes');
+const enquiriesRoutes = require('./routes/enquiries.routes');
+const testimonialsRoutes = require('./routes/testimonials.routes');
+const teamRoutes = require('./routes/team.routes');
+const { enquiryLimiter } = require('./middleware/rateLimit.middleware');
+const authRoutes = require('./routes/auth.routes');
+const adminRoutes = require('./routes/admin.routes');
+const { notFoundHandler, errorHandler } = require('./middleware/error.middleware');
+
+/**
+ * Creates the configured Express application.
+ * @returns {import('express').Express}
+ */
+function createApp() {
+  const app = express();
+
+  app.disable('x-powered-by');
+
+  // 1. Security headers. crossOriginEmbedderPolicy stays off so the Google
+  //    Maps embed on the Contact page keeps working.
+  // Helmet's default CSP is kept, with one addition: `blob:` in img-src.
+  // The admin image manager previews chosen files via URL.createObjectURL()
+  // before they are uploaded, and those blob: URLs are otherwise blocked.
+  app.use(
+    helmet({
+      crossOriginEmbedderPolicy: false,
+      contentSecurityPolicy: {
+        useDefaults: true,
+        directives: {
+          'img-src': ["'self'", 'data:', 'blob:'],
+          // The contact page embeds a Google Maps iframe. Without an explicit
+          // frame-src, Helmet falls back to default-src 'self' and blocks it.
+          'frame-src': ["'self'", 'https://www.google.com', 'https://maps.google.com']
+        }
+      }
+    })
+  );
+
+  // 2. CORS — only the configured frontend origin may call the API,
+  //    with credentials (session cookie) included.
+  app.use(
+    cors({
+      origin: env.frontendOrigin,
+      credentials: true
+    })
+  );
+
+  // 3. Body parsers with conservative size limits.
+  app.use(express.json({ limit: '100kb' }));
+  app.use(express.urlencoded({ extended: true, limit: '100kb' }));
+
+  // 4. Sessions persisted in MySQL — survive restarts and work on any host.
+  const sessionStore = new MySQLStore({
+    host: env.db.host,
+    port: env.db.port,
+    user: env.db.user,
+    password: env.db.password,
+    database: env.db.name,
+    createDatabaseTable: true,
+    clearExpired: true,
+    checkExpirationInterval: 15 * 60 * 1000
+  });
+
+  app.use(
+    session({
+      store: sessionStore,
+      name: env.sessionCookieName,
+      secret: env.sessionSecret,
+      resave: false,
+      saveUninitialized: false,
+      cookie: {
+        httpOnly: true,          // no JavaScript access to the cookie
+        sameSite: 'lax',         // CSRF mitigation
+        secure: env.isProduction, // HTTPS-only cookie in production
+        maxAge: 1000 * 60 * 60 * 24 // 24 hours
+      }
+    })
+  );
+
+  // 5. Uploaded images (Multer writes here — fully wired in Phase 9).
+  app.use(
+    '/uploads',
+    express.static(path.join(__dirname, '..', 'uploads'), {
+      maxAge: env.isProduction ? '7d' : 0
+    })
+  );
+
+  // 6. Static frontend (pages built in Phase 4).
+  app.use(express.static(path.join(__dirname, '..', 'public')));
+
+  // ── Health check (deployment verification endpoint) ──────────────
+  app.get('/api/health', (req, res) => {
+    res.json({
+      status: 'ok',
+      service: 'wheelmart-api',
+      environment: env.nodeEnv,
+      timestamp: new Date().toISOString()
+    });
+  });
+
+  // ── API routers ────────────────────────────────────────────
+  app.use('/api/auth', authRoutes);
+  app.use('/api/admin', adminRoutes);
+  app.use('/api/categories', categoriesRoutes);
+  app.use('/api/vehicles', vehiclesRoutes);
+  app.use('/api/contact', contactRoutes);
+  app.use('/api/enquiries', enquiryLimiter, enquiriesRoutes);
+  app.use('/api/testimonials', testimonialsRoutes);
+  app.use('/api/team', teamRoutes);
+
+  // 404 — JSON for /api/*, custom 404.html page otherwise.
+  app.use(notFoundHandler);
+
+  // Centralized error handler — JSON for /api/*, custom 500.html otherwise.
+  app.use(errorHandler);
+
+  return app;
+}
+
+module.exports = createApp;

@@ -1,0 +1,1262 @@
+/* ==========================================================================
+   WheelMart — Page-specific styles: home, about, vehicles, details,
+   contact, login, error pages
+   ========================================================================== */
+
+/* ── HOME: hero ─────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  color: var(--wm-heading);
+  padding-block: var(--space-9);
+  /* Owner-provided banner. The artwork fades to white on the left, so the
+     copy column sits on white with dark text; a white gradient guarantees
+     readability at every width. */
+  background-image:
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.94) 40%, rgba(255, 255, 255, 0.12) 78%, rgba(255, 255, 255, 0) 100%),
+    url("../assets/images/hero.png");
+  background-color: #ffffff;
+  background-size: cover;
+  background-position: center right;
+}
+
+/* The hero copy should hug the left edge of the viewport (matching the
+   owner-provided banner, which is designed with the artwork bleeding off
+   the right) instead of sitting inside the centered, max-width container
+   used by the rest of the site. */
+.hero .container {
+  margin-inline: 0;
+  max-width: none;
+  padding-inline: clamp(1.5rem, 6vw, 5rem);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  text-align: left;
+}
+
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--wm-red-soft);
+  border: 1px solid rgba(230, 57, 70, 0.35);
+  color: var(--wm-red-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  margin-bottom: var(--space-5);
+}
+
+.hero__title {
+  color: var(--wm-heading);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.hero__title em {
+  font-style: normal;
+  color: var(--wm-red);
+}
+
+.hero__text {
+  margin-top: var(--space-4);
+  font-size: 1.08rem;
+  color: var(--wm-muted);
+  max-width: 52ch;
+}
+
+/* ── Intro / story media frame (owner imagery) ─────────────── */
+
+.intro-media {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--wm-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.intro-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+/* Square owner photo (Qazi Motors showroom) — keep the sign & cars in frame */
+.intro-media--story img {
+  object-position: center 30%;
+}
+
+/* ── Founder block (About) ─────────────────────────────────── */
+
+.founder-photo {
+  max-width: 430px;
+  aspect-ratio: 4 / 5;
+}
+
+.founder-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.founder-role {
+  color: var(--wm-red);
+  font-weight: 700;
+  margin-top: var(--space-1);
+}
+
+/* ── Login brand logo tile ─────────────────────────────────────
+   The logo artwork uses white text ("WHEEL") plus red ("MART"), so it needs
+   a dark backing to stay legible — on the white auth card the white half
+   would otherwise disappear. This navy tile matches the site navbar. */
+
+.auth-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-5);
+}
+
+.auth-logo {
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: var(--wm-navy);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* Trust points row (Verified / Fair / Trusted) */
+.hero__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.hero__points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--wm-heading);
+}
+
+.hero__points svg { color: var(--wm-red); flex-shrink: 0; }
+
+/* Hero stats row */
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-7);
+  margin-top: var(--space-6);
+}
+
+.hero__stats .stat-value {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--wm-heading);
+  line-height: 1.15;
+}
+
+.hero__stats .stat-label {
+  font-size: 0.8rem;
+  color: var(--wm-muted);
+}
+
+/* ── Browse by Type (home) ───────────────────────────────────
+   Responsive icon-card grid, driven by real category data from the API
+   (see CATEGORY_DISPLAY_MAP in home.js). 2 cols on phones, 3 on tablets,
+   6 on desktop — CSS Grid rows are equal-height by default. */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-4);
+}
+
+/* Matches the project's existing tablet/phone breakpoints (see .values-grid). */
+@media (max-width: 1024px) { .category-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px)  { .category-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  height: 100%;
+  text-align: center;
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-3);
+  box-shadow: var(--shadow-sm);
+  color: var(--wm-heading);
+  transition: transform var(--speed-base) var(--ease),
+              box-shadow var(--speed-base) var(--ease),
+              border-color var(--speed-base) var(--ease);
+}
+
+.category-card:hover,
+.category-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--wm-red);
+  color: var(--wm-heading);
+}
+
+.category-card:active { transform: translateY(-1px) scale(0.98); }
+
+.category-card__icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--wm-red-soft);
+  color: var(--wm-red);
+  transition: transform var(--speed-base) var(--ease);
+}
+
+.category-card:hover .category-card__icon { transform: scale(1.1); }
+
+.category-card__label {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+/* ── Testimonials (home) — responsive slider ─────────────────
+   Structure: .testimonial-slider (nav + viewport + nav)
+              > .testimonial-viewport (overflow hidden, the "window")
+                > .testimonial-track (flex row, translateX()'d by JS)
+                  > .testimonial-card × N (fixed % width per breakpoint)
+   Card visuals are unchanged from the original design; only the
+   container changed from a wrapping grid to a sliding track.        */
+
+.testimonial-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.testimonial-viewport {
+  flex: 1;
+  overflow: hidden;
+}
+
+.testimonial-track {
+  display: flex;
+  /* JS sets `transform: translateX(...)` on this element to move slides;
+     the transition is defined here so every slide animates smoothly. */
+  transition: transform var(--speed-slow) var(--ease);
+}
+
+/* Each slide gets a fixed share of the track's width so N cards are
+   visible at once per breakpoint (see responsive.css for the counts). */
+.testimonial-track__slide {
+  flex: 0 0 33.3333%;
+  max-width: 33.3333%;
+  padding-inline: var(--space-3);
+  box-sizing: border-box;
+}
+
+/* Matches the project's existing tablet/phone breakpoints. */
+@media (max-width: 1024px) { .testimonial-track__slide { flex-basis: 50%; max-width: 50%; } }
+@media (max-width: 640px)  { .testimonial-track__slide { flex-basis: 100%; max-width: 100%; } }
+
+/* Prev/next arrow buttons */
+.testimonial-nav {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--wm-border);
+  background: var(--wm-surface);
+  color: var(--wm-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background-color var(--speed-fast) var(--ease),
+              color var(--speed-fast) var(--ease),
+              transform var(--speed-fast) var(--ease);
+}
+
+.testimonial-nav:hover { background: var(--wm-red); color: #fff; transform: scale(1.06); }
+.testimonial-nav:active { transform: scale(0.96); }
+.testimonial-nav:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* Pagination dots */
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.testimonial-dots button {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: var(--wm-border);
+  cursor: pointer;
+  transition: background-color var(--speed-fast) var(--ease), transform var(--speed-fast) var(--ease);
+}
+
+.testimonial-dots button:hover { background: var(--wm-red-dark); }
+.testimonial-dots button.is-active { background: var(--wm-red); transform: scale(1.25); }
+
+/* ── Testimonial card (unchanged visuals from the previous design) ── */
+
+.testimonial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform var(--speed-base) var(--ease),
+              box-shadow var(--speed-base) var(--ease),
+              border-color var(--speed-base) var(--ease);
+}
+
+.testimonial-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--wm-red), var(--wm-navy));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--speed-base) var(--ease);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--wm-red);
+}
+
+.testimonial-card:hover::before { transform: scaleX(1); }
+
+.testimonial-card__quote-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--wm-red-soft);
+  color: var(--wm-red);
+  flex-shrink: 0;
+}
+
+.testimonial-card .stars {
+  display: flex;
+  gap: 3px;
+  color: #f2a516;
+}
+
+.testimonial-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Quotes always clamp to 4 lines so every card in the row — and every
+   slide in the track — stays exactly the same height. */
+.testimonial-card blockquote {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--wm-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.testimonial-card__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--wm-border);
+}
+
+.testimonial-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wm-navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.testimonial-card .t-name {
+  font-weight: 700;
+  color: var(--wm-heading);
+  line-height: 1.25;
+}
+
+.testimonial-card .t-role {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--wm-muted);
+  font-weight: 400;
+}
+
+/* ── Core values / why-choose (about) ──────────────────────── */
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+@media (max-width: 1024px) { .values-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .values-grid { grid-template-columns: 1fr; } }
+
+.why-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+}
+
+@media (max-width: 640px) { .why-list { grid-template-columns: 1fr; } }
+
+.why-item {
+  display: flex;
+  gap: var(--space-4);
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--speed-base) var(--ease),
+              box-shadow var(--speed-base) var(--ease),
+              border-color var(--speed-base) var(--ease);
+  cursor: pointer;
+}
+
+.why-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--wm-red);
+}
+
+.why-item:active {
+  transform: translateY(-1px) scale(0.99);
+  box-shadow: var(--shadow-md);
+}
+
+.why-item__icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--wm-red-soft);
+  color: var(--wm-red);
+  transition: transform var(--speed-base) var(--ease);
+}
+
+.why-item:hover .why-item__icon { transform: scale(1.08); }
+
+.why-item h3 { font-size: 1.05rem; margin-bottom: var(--space-1); }
+.why-item p { color: var(--wm-muted); font-size: 0.92rem; }
+
+/* Click-to-copy email helper */
+.copy-hint {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--wm-muted);
+  margin-top: 2px;
+}
+
+/* Inline placeholder note used inside the hero until owner copy arrives */
+.tbd-inline {
+  display: inline-block;
+  border: 1.5px dashed rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 10px 16px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+}
+
+/* HOME: quick search strip overlapping the hero */
+.quick-search-wrap {
+  margin-top: calc(-1 * var(--space-6));
+  position: relative;
+  z-index: 2;
+}
+
+/* ── ABOUT page ─────────────────────────────────────────────── */
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.story-grid .tbd--image { width: 100%; }
+
+.mv-card {
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid var(--wm-red);
+  transition: transform var(--speed-base) var(--ease),
+              box-shadow var(--speed-base) var(--ease),
+              border-color var(--speed-base) var(--ease);
+  cursor: pointer;
+}
+
+/* Hover (mouse) + press (touch/mouse) feedback so the cards feel
+   interactive instead of static on click/tap. */
+.mv-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--wm-red);
+}
+
+.mv-card:active {
+  transform: translateY(-1px) scale(0.99);
+  box-shadow: var(--shadow-md);
+}
+
+.mv-card__icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--wm-red-soft);
+  color: var(--wm-red);
+  margin-bottom: var(--space-4);
+  transition: transform var(--speed-base) var(--ease);
+}
+
+.mv-card:hover .mv-card__icon { transform: scale(1.08); }
+
+.mv-card h3 { margin-bottom: var(--space-2); font-size: 1.2rem; }
+.mv-card p { color: var(--wm-muted); font-size: 0.95rem; }
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-5);
+}
+
+.team-card {
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--speed-base) var(--ease), box-shadow var(--speed-base) var(--ease);
+}
+
+.team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.team-card__photo { aspect-ratio: 1 / 1; }
+
+.team-card__body { padding: var(--space-4); }
+.team-card__body h3 { font-size: 1.05rem; }
+.team-card__body p { color: var(--wm-muted); font-size: 0.85rem; margin-top: 2px; }
+
+/* ── VEHICLES page ──────────────────────────────────────────── */
+
+.vehicles-toolbar {
+  margin-block: var(--space-6);
+}
+
+.results-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--wm-muted);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-4);
+}
+
+/* ── VEHICLE DETAILS page ───────────────────────────────────── */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.details-media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--wm-border);
+  background: var(--wm-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.details-media .media-frame { aspect-ratio: 16 / 10; position: relative; }
+.details-media img { width: 100%; height: 100%; object-fit: cover; }
+.details-media .badge { position: absolute; top: var(--space-4); left: var(--space-4); }
+
+.details-info .chip { margin-bottom: var(--space-3); }
+.details-info h1 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: var(--space-1); }
+
+.details-sub { color: var(--wm-muted); margin-bottom: var(--space-4); }
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-block: var(--space-5);
+}
+
+.spec-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+}
+
+.spec-tile svg { color: var(--wm-red); flex-shrink: 0; }
+.spec-tile .spec-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--wm-muted); }
+.spec-tile .spec-value { font-weight: 700; color: var(--wm-heading); font-size: 0.95rem; }
+
+.details-desc {
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-top: var(--space-5);
+  white-space: pre-line;
+  color: var(--wm-text);
+}
+
+.details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* ── CONTACT page ───────────────────────────────────────────── */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.contact-info-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ── Working hours (contact info card) ──────────────────────
+   Day/time pairs sit side-by-side with the time right-aligned, and
+   stack vertically on very narrow screens so nothing is squashed. */
+
+.hours-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.hours-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px var(--space-3);
+  font-size: 0.92rem;
+}
+
+.hours-list dt { color: var(--wm-text); font-weight: 600; }
+.hours-list dd { color: var(--wm-muted); margin: 0; white-space: nowrap; }
+.hours-list dd.is-closed { color: var(--wm-red); font-weight: 700; }
+
+@media (max-width: 400px) {
+  .hours-list__row { flex-direction: column; }
+  .hours-list dd { white-space: normal; }
+}
+
+/* ── Follow WheelMart (contact info card) ───────────────────
+   Circular icon buttons matching the footer's .footer-social pattern,
+   restyled for a light background. */
+
+.info-card--follow { flex-direction: column; }
+
+.follow-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.follow-links a {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--wm-border);
+  background: var(--wm-bg);
+  color: var(--wm-navy);
+  transition: background-color var(--speed-fast) var(--ease),
+              color var(--speed-fast) var(--ease),
+              transform var(--speed-fast) var(--ease);
+}
+
+.follow-links a:hover,
+.follow-links a:focus-visible {
+  background: var(--wm-red);
+  border-color: var(--wm-red);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* ── Contact form note ──────────────────────────────────────── */
+
+.form-note {
+  margin-top: var(--space-4);
+  font-size: 0.82rem;
+  color: var(--wm-muted);
+  text-align: center;
+}
+
+.map-frame {
+  margin-top: var(--space-6);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--wm-border);
+  min-height: 320px;
+  display: flex;
+}
+
+.map-frame iframe { width: 100%; min-height: 320px; border: 0; display: block; }
+.map-frame .tbd { width: 100%; border: none; border-radius: 0; }
+
+.contact-form-card {
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
+}
+
+.contact-form-card h2 { font-size: 1.4rem; margin-bottom: var(--space-1); }
+.contact-form-card > p { color: var(--wm-muted); font-size: 0.92rem; margin-bottom: var(--space-5); }
+
+/* ── LOGIN page ─────────────────────────────────────────────── */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  background:
+    radial-gradient(800px 400px at 85% -10%, rgba(230, 57, 70, 0.3), transparent 60%),
+    radial-gradient(700px 400px at -10% 110%, rgba(37, 99, 235, 0.18), transparent 55%),
+    var(--wm-navy-deep);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--wm-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-7) var(--space-6);
+  animation: wm-pop var(--speed-slow) var(--ease);
+}
+
+.auth-card .brand {
+  justify-content: center;
+  color: var(--wm-heading);
+  margin-bottom: var(--space-5);
+}
+
+.auth-card h1 {
+  font-size: 1.4rem;
+  text-align: center;
+  margin-bottom: var(--space-1);
+}
+
+.auth-card .auth-sub {
+  text-align: center;
+  color: var(--wm-muted);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-6);
+}
+
+.auth-back {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-5);
+  font-size: 0.88rem;
+  color: var(--wm-muted);
+}
+
+.auth-back a { color: var(--wm-navy); font-weight: 600; }
+.auth-back a:hover { color: var(--wm-red); }
+
+/* ── ERROR pages (404 / 500) ────────────────────────────────── */
+
+.error-page {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-7) var(--space-4);
+}
+
+.error-page__box { max-width: 480px; }
+
+.error-page__art {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  box-shadow: var(--shadow-md);
+  color: var(--wm-navy);
+}
+
+.error-page__code {
+  font-size: clamp(4rem, 14vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--wm-navy);
+  letter-spacing: -0.03em;
+}
+
+.error-page__code em { font-style: normal; color: var(--wm-red); }
+
+.error-page h1 { font-size: 1.4rem; margin-block: var(--space-3) var(--space-2); }
+.error-page p { color: var(--wm-muted); margin-bottom: var(--space-6); }
+.error-page .error-actions { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
+
+/* ── Vehicle details: gallery ────────────────────────────────── */
+
+.gallery__main {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--wm-bg);
+  border: 1px solid var(--wm-border);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+  display: block;
+}
+
+.gallery__counter {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(3, 12, 28, 0.7);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--wm-border);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--wm-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--speed-fast) var(--ease),
+              color var(--speed-fast) var(--ease);
+}
+
+.gallery__nav:hover { background: var(--wm-red); color: #fff; border-color: var(--wm-red); }
+.gallery__nav--prev { left: 10px; }
+.gallery__nav--next { right: 10px; }
+
+.gallery__thumbs {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.gallery__thumb {
+  flex: 0 0 76px;
+  height: 58px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--wm-border);
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  transition: border-color var(--speed-fast) var(--ease), opacity var(--speed-fast) var(--ease);
+  opacity: 0.72;
+}
+
+.gallery__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery__thumb:hover { opacity: 1; }
+.gallery__thumb.is-active { border-color: var(--wm-red); opacity: 1; }
+
+/* ── Vehicle details: spec tiles ─────────────────────────────── */
+
+.spec-tile__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--wm-red-soft);
+  color: var(--wm-red);
+}
+
+/* ── Vehicle details: content blocks ─────────────────────────── */
+
+.details-block { margin-top: var(--space-8); }
+
+.details-block h2 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-4);
+}
+
+.details-block .details-desc p { margin-bottom: var(--space-3); }
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feature-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--wm-heading);
+}
+
+.feature-tag svg { color: var(--wm-red); flex-shrink: 0; }
+
+/* ── WheelMart Inspection Report (public) ────────────────────── */
+
+.inspection-card {
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.inspection-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.inspection-card__head h2 { margin: 0; font-size: 1.2rem; }
+
+.inspection-card__overall {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.inspection-card__overall span {
+  font-size: 0.85rem;
+  color: var(--wm-muted);
+  font-weight: 600;
+}
+
+.inspection-card__overall strong {
+  font-size: 1.7rem;
+  color: var(--wm-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Headline bar sits above the per-category rows. */
+.inspection-card__bar-outer,
+.inspection-item__bar-outer {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--wm-border);
+  overflow: hidden;
+}
+
+.inspection-card__bar-outer { height: 10px; margin-bottom: var(--space-6); }
+
+.inspection-card__bar-inner,
+.inspection-item__bar-inner {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--wm-red);
+  /* Animates from 0 when the value is applied by JS. */
+  transition: width var(--speed-slow) var(--ease);
+}
+
+.inspection-card__list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.inspection-item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: 7px;
+}
+
+.inspection-item__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--wm-heading);
+}
+
+.inspection-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--wm-red-soft);
+  color: var(--wm-red);
+  flex-shrink: 0;
+}
+
+.inspection-item__score {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--wm-red);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Contact page: featuring notice ──────────────────────────── */
+
+.form-notice {
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--wm-red);
+  background: var(--wm-red-soft);
+  color: var(--wm-heading);
+  font-size: 0.9rem;
+}
+
+/* ── Team grid (public About page) ───────────────────────────── */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space-5);
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--speed-base) var(--ease),
+              box-shadow var(--speed-base) var(--ease),
+              border-color var(--speed-base) var(--ease);
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--wm-red);
+}
+
+.team-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--wm-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.team-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--speed-slow) var(--ease);
+}
+
+.team-card:hover .team-card__media img { transform: scale(1.05); }
+
+/* Initials placeholder when a member has no photo. */
+.team-card__initials {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--wm-red);
+  background: var(--wm-red-soft);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-card__body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.team-card__body h3 { margin: 0 0 2px; font-size: 1.05rem; }
+
+.team-card__role {
+  margin: 0 0 var(--space-3);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--wm-red);
+}
+
+.team-card__bio {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--wm-muted);
+  /* Clamp keeps every card the same height regardless of bio length. */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.team-card__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.team-card__social {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--wm-border);
+  background: var(--wm-bg);
+  color: var(--wm-navy);
+  transition: background-color var(--speed-fast) var(--ease),
+              color var(--speed-fast) var(--ease),
+              transform var(--speed-fast) var(--ease);
+}
+
+.team-card__social:hover,
+.team-card__social:focus-visible {
+  background: var(--wm-red);
+  border-color: var(--wm-red);
+  color: #fff;
+  transform: translateY(-2px);
+}

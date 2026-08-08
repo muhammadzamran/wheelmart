@@ -1,0 +1,328 @@
+/* ============================================================================
+   WheelMart AI Assistant
+   Floating button + chat panel. Self-contained so it can be added to any page
+   with one stylesheet and two scripts. Uses the existing design tokens for
+   spacing, radius and shadows; the accent yellow is specific to the assistant.
+   ========================================================================== */
+
+:root {
+  --wm-ai: #facc15;          /* premium yellow — assistant accent */
+  --wm-ai-dark: #eab308;
+}
+
+/* ── Floating action button ─────────────────────────────────── */
+
+.wm-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 800;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: none;
+  background: var(--wm-ai);
+  color: var(--wm-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(3, 12, 28, 0.28);
+  /* Gentle float, plus a periodic pulse to draw the eye without nagging. */
+  animation: wm-fab-float 3.6s ease-in-out infinite,
+             wm-fab-pulse 6s ease-out infinite;
+  transition: transform var(--speed-fast) var(--ease),
+              box-shadow var(--speed-fast) var(--ease),
+              background-color var(--speed-fast) var(--ease);
+}
+
+.wm-fab:hover {
+  transform: translateY(-4px) scale(1.06);
+  background: var(--wm-ai-dark);
+  /* Soft glow on hover. */
+  box-shadow: 0 12px 28px rgba(3, 12, 28, 0.32),
+              0 0 0 8px rgba(250, 204, 21, 0.22);
+}
+
+.wm-fab:focus-visible {
+  outline: 3px solid var(--wm-navy);
+  outline-offset: 3px;
+}
+
+.wm-fab:active { transform: translateY(-1px) scale(0.98); }
+
+@keyframes wm-fab-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -5px; }
+}
+
+@keyframes wm-fab-pulse {
+  0%, 82%, 100% { box-shadow: 0 8px 22px rgba(3, 12, 28, 0.28), 0 0 0 0 rgba(250, 204, 21, 0.55); }
+  90%           { box-shadow: 0 8px 22px rgba(3, 12, 28, 0.28), 0 0 0 14px rgba(250, 204, 21, 0); }
+}
+
+/* ── Chat panel ─────────────────────────────────────────────── */
+
+.wm-chat {
+  position: fixed;
+  right: 22px;
+  bottom: 96px;
+  z-index: 801;
+  width: 370px;
+  max-width: calc(100vw - 32px);
+  height: 520px;
+  max-height: calc(100vh - 130px);
+  display: flex;
+  flex-direction: column;
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 44px rgba(3, 12, 28, 0.26);
+  overflow: hidden;
+  /* Closed state — animated open by .is-open. */
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transform-origin: bottom right;
+  transition: opacity var(--speed-base) var(--ease),
+              transform var(--speed-base) var(--ease);
+}
+
+.wm-chat.is-open { opacity: 1; transform: translateY(0) scale(1); }
+
+/* The `.wm-chat` display:flex above overrides the browser's built-in
+   [hidden] { display: none }, which left the closed panel invisible but still
+   occupying the bottom-right corner and swallowing clicks on anything beneath
+   it (footer links in particular). This restores the intended behaviour. */
+.wm-chat[hidden] { display: none; }
+
+.wm-chat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--wm-navy);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.wm-chat__identity { display: flex; align-items: center; gap: 10px; }
+
+.wm-chat__avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--wm-ai);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+.wm-chat__head h3 { margin: 0; color: #fff; font-size: 0.96rem; line-height: 1.2; }
+
+.wm-chat__status {
+  margin: 2px 0 0;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wm-chat__status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.wm-chat__controls { display: flex; gap: 6px; }
+
+.wm-chat__ctrl {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  transition: background-color var(--speed-fast) var(--ease);
+}
+
+.wm-chat__ctrl:hover { background: var(--wm-red); border-color: var(--wm-red); }
+.wm-chat__ctrl:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ── Messages ───────────────────────────────────────────────── */
+
+.wm-chat__msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--wm-bg);
+  scroll-behavior: smooth;
+}
+
+.wm-chat__msg { display: flex; flex-direction: column; max-width: 86%; }
+.wm-chat__msg--bot { align-self: flex-start; align-items: flex-start; }
+.wm-chat__msg--user { align-self: flex-end; align-items: flex-end; }
+
+.wm-chat__bubble {
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  /* Preserves the newlines used in intent replies. */
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wm-chat__msg--bot .wm-chat__bubble {
+  background: var(--wm-surface);
+  border: 1px solid var(--wm-border);
+  color: var(--wm-text);
+  border-bottom-left-radius: 4px;
+}
+
+.wm-chat__msg--user .wm-chat__bubble {
+  background: var(--wm-red);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.wm-chat__time {
+  font-size: 0.66rem;
+  color: var(--wm-muted);
+  margin-top: 3px;
+  padding: 0 4px;
+}
+
+/* ── Typing indicator ───────────────────────────────────────── */
+
+.wm-chat__typing { display: flex; gap: 4px; padding: 13px; }
+
+.wm-chat__typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wm-muted);
+  animation: wm-typing 1.2s ease-in-out infinite;
+}
+
+.wm-chat__typing span:nth-child(2) { animation-delay: 0.16s; }
+.wm-chat__typing span:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes wm-typing {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30%           { opacity: 1;   transform: translateY(-4px); }
+}
+
+/* ── Quick actions ──────────────────────────────────────────── */
+
+.wm-chat__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.wm-chat__chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--wm-border);
+  background: var(--wm-surface);
+  color: var(--wm-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--speed-fast) var(--ease);
+}
+
+.wm-chat__chip:hover {
+  background: var(--wm-red);
+  border-color: var(--wm-red);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.wm-chat__chip:focus-visible { outline: 2px solid var(--wm-navy); outline-offset: 2px; }
+
+/* ── Composer ───────────────────────────────────────────────── */
+
+.wm-chat__composer {
+  display: flex;
+  gap: 8px;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--wm-border);
+  background: var(--wm-surface);
+  flex-shrink: 0;
+}
+
+.wm-chat__input {
+  flex: 1;
+  padding: 10px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--wm-border);
+  background: var(--wm-bg);
+  font: inherit;
+  font-size: 0.87rem;
+  color: var(--wm-text);
+}
+
+.wm-chat__input:focus {
+  outline: none;
+  border-color: var(--wm-red);
+  box-shadow: 0 0 0 3px var(--wm-red-soft);
+}
+
+.wm-chat__send {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: none;
+  background: var(--wm-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--speed-fast) var(--ease),
+              transform var(--speed-fast) var(--ease);
+}
+
+.wm-chat__send:hover { background: var(--wm-red-dark); transform: scale(1.06); }
+.wm-chat__send:focus-visible { outline: 2px solid var(--wm-navy); outline-offset: 2px; }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .wm-fab { right: 16px; bottom: 16px; width: 58px; height: 58px; }
+
+  .wm-chat {
+    right: 10px;
+    left: 10px;
+    bottom: 84px;
+    width: auto;
+    max-width: none;
+    height: min(70vh, 500px);
+  }
+}
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-fab { animation: none; }
+  .wm-fab:hover { transform: none; }
+  .wm-chat { transition: opacity 0.01ms linear; transform: none; }
+  .wm-chat.is-open { transform: none; }
+  .wm-chat__msgs { scroll-behavior: auto; }
+  .wm-chat__typing span { animation: none; opacity: 0.6; }
+}

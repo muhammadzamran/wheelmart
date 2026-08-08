@@ -1,0 +1,56 @@
+/* ==========================================================================
+   WheelMart — Design Tokens (Phase 2 Design System)
+   Single source of truth for colors, type, spacing, shadows and radii.
+   ========================================================================== */
+
+:root {
+  /* ── Brand colors ─────────────────────────────────────────── */
+  --wm-navy: #12263a;        /* primary dark: navbar / footer / bands */
+  --wm-navy-deep: #0b1b2b;   /* footer base, hover darks */
+  --wm-red: #e63946;         /* accent: CTAs, prices, featured */
+  --wm-red-dark: #c92a38;    /* accent hover / active */
+  --wm-red-soft: #fdebed;    /* accent tint backgrounds */
+
+  /* ── Neutrals ─────────────────────────────────────────────── */
+  --wm-bg: #f5f7fa;          /* page background */
+  --wm-surface: #ffffff;     /* cards & panels */
+  --wm-border: #e3e8ef;      /* card & input borders */
+  --wm-text: #1f2937;        /* body text */
+  --wm-heading: #0f1c2e;     /* headings */
+  --wm-muted: #64748b;       /* secondary text / meta */
+
+  /* ── Feedback ─────────────────────────────────────────────── */
+  --wm-success: #16a34a;  --wm-success-soft: #e7f6ec;
+  --wm-warning: #d97706;  --wm-warning-soft: #fdf3e3;
+  --wm-danger: #dc2626;   --wm-danger-soft: #fde8e8;
+  --wm-info: #2563eb;     --wm-info-soft: #e8f0fe;
+
+  /* ── Typography ───────────────────────────────────────────── */
+  --wm-font: "Segoe UI", Roboto, "Helvetica Neue", Arial, ui-sans-serif, sans-serif;
+
+  /* ── Spacing scale (4px base) ─────────────────────────────── */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-5: 24px;  --space-6: 32px;  --space-7: 48px;  --space-8: 64px;
+  --space-9: 96px;
+
+  /* ── Radii ────────────────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ── Shadows ──────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 3px rgba(15, 28, 46, 0.08);
+  --shadow-md: 0 6px 18px rgba(15, 28, 46, 0.1);
+  --shadow-lg: 0 12px 32px rgba(15, 28, 46, 0.16);
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  --container-max: 1200px;
+  --navbar-height: 72px;
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --speed-fast: 150ms;
+  --speed-base: 250ms;
+  --speed-slow: 350ms;
+}

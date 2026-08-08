@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About WheelMart — our story, mission, vision and the team behind your local vehicle marketplace.">
+  <title>About Us — WheelMart</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/assistant.css">
+  <link rel="stylesheet" href="css/splash.css">
+  <script src="js/components/splash.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="container navbar__inner">
+        <a class="brand" href="index.html" aria-label="WheelMart — home">
+          <img class="brand__logo" src="assets/images/logo.png" alt="WheelMart — Powered by Qazi Motors">
+        </a>
+
+        <button class="navbar__toggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="navbar__menu" id="navMenu">
+          <ul class="navbar__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="is-active" aria-current="page">About</a></li>
+            <li><a href="vehicles.html">Vehicles</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <a href="login.html" class="btn btn--primary btn--sm navbar__cta">Admin Login</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ── Page header ──────────────────────────────────────── -->
+    <section class="page-header">
+      <div class="container">
+        <span class="crumb">Who we are</span>
+        <h1>About WheelMart</h1>
+        <p>The people and purpose behind your local vehicle marketplace.</p>
+      </div>
+    </section>
+
+    <!-- ── Our story (owner content pending — Rule 11) ──────── -->
+    <section class="section">
+      <div class="container story-grid">
+        <div class="intro-media intro-media--story reveal">
+          <img src="assets/images/qazi-motors-showroom.jpg" alt="The Qazi Motors showroom — the dealership behind WheelMart">
+        </div>
+        <div class="reveal">
+          <span class="kicker">Our Story</span>
+          <h2>How WheelMart Began</h2>
+          <p class="mt-4 text-muted">WheelMart was founded by Muhammad Zamran with a vision to transform the way people buy and sell vehicles. Recognizing the growing need for a trusted, transparent, and user-friendly automotive marketplace, he set out to create a platform where customers could confidently explore quality vehicles from the comfort of their homes.</p>
+          <p class="mt-3 text-muted">Powered by the experience and reputation of Qazi Motors, WheelMart combines modern technology with years of expertise in the automotive industry. This partnership ensures that every customer enjoys a reliable, secure, and professional vehicle-buying experience.</p>
+          <p class="mt-3 text-muted">At WheelMart, we believe that purchasing a vehicle should be simple, transparent, and hassle-free. Our platform is designed to connect buyers and sellers through an intuitive marketplace that offers detailed listings, verified information, and exceptional customer service.</p>
+          <p class="mt-3 text-muted">As we continue to grow, our commitment remains the same: to provide a trusted digital destination where every customer can find the right vehicle with confidence, backed by the trusted legacy of Qazi Motors and the vision of our founder, Muhammad Zamran.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Mission & vision ─────────────────────────────────── -->
+    <section class="section band--surface">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">What drives us</span>
+          <h2>Mission &amp; Vision</h2>
+        </div>
+        <div class="grid-2">
+          <article class="mv-card reveal">
+            <div class="mv-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+            </div>
+            <h3>Our Mission</h3>
+            <p class="mt-3 text-muted">Our mission is to make buying and selling vehicles simple, transparent, and trustworthy. We are committed to providing a modern digital marketplace where customers can explore quality vehicles, access accurate information, and enjoy a seamless experience from start to finish. Backed by the trusted legacy of Qazi Motors, we strive to build lasting relationships through honesty, reliability, and exceptional service.</p>
+          </article>
+
+          <article class="mv-card reveal">
+            <div class="mv-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+            </div>
+            <h3>Our Vision</h3>
+            <p class="mt-3 text-muted">Our vision is to become one of Pakistan's most trusted and innovative online automotive marketplaces. We aim to connect buyers and sellers through technology while setting new standards for transparency, customer satisfaction, and convenience in the automotive industry.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Team (managed from the admin panel) ───────────────
+         Populated by js/pages/about.js from GET /api/team. Only active
+         members are returned, ordered by their display order. The whole
+         section stays hidden when there are none. -->
+    <section class="section" id="teamSection" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Our People</span>
+          <h2>Meet the Team</h2>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+        <!-- ── Core values (owner content) ─────────────────────── -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">What we stand for</span>
+          <h2>Our Core Values</h2>
+        </div>
+        <div class="values-grid">
+          <article class="mv-card reveal">
+            <div class="mv-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg>
+            </div>
+            <h3>Trust</h3>
+            <p class="mt-2 text-muted">We build lasting relationships through honesty, transparency, and ethical business practices in every vehicle transaction.</p>
+          </article>
+          <article class="mv-card reveal">
+            <div class="mv-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4a5 5 0 1 1 7.5-6.6 5 5 0 1 1 7.5 6.6z"/></svg>
+            </div>
+            <h3>Customer First</h3>
+            <p class="mt-2 text-muted">Our customers are at the heart of everything we do. We strive to provide a seamless, reliable, and satisfying experience.</p>
+          </article>
+          <article class="mv-card reveal">
+            <div class="mv-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-2.5L17 22l-1.5-7.5"/></svg>
+            </div>
+            <h3>Quality</h3>
+            <p class="mt-2 text-muted">We are committed to maintaining high standards by offering accurate listings, dependable service, and attention to detail.</p>
+          </article>
+          <article class="mv-card reveal">
+            <div class="mv-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 4 10.5c-.8.7-1 1.5-1 2.5h-6c0-1-.2-1.8-1-2.5A6 6 0 0 1 12 3z"/></svg>
+            </div>
+            <h3>Innovation</h3>
+            <p class="mt-2 text-muted">We embrace technology to create a smarter, faster, and more convenient vehicle marketplace for everyone.</p>
+          </article>
+          <article class="mv-card reveal">
+            <div class="mv-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7l7-4 7 4"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0L5 7zM19 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7z"/></svg>
+            </div>
+            <h3>Integrity</h3>
+            <p class="mt-2 text-muted">We believe in doing business with fairness, accountability, and professionalism, ensuring confidence in every interaction.</p>
+          </article>
+          <article class="mv-card reveal">
+            <div class="mv-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>
+            </div>
+            <h3>Excellence</h3>
+            <p class="mt-2 text-muted">We continuously improve our platform and services to deliver exceptional value and exceed customer expectations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Meet the founder ────────────────────────────────── -->
+    <section class="section">
+      <div class="container story-grid">
+        <div class="founder-photo reveal">
+          <img src="assets/images/founder.png" alt="Muhammad Zamran — Founder of WheelMart">
+        </div>
+        <div class="reveal">
+          <span class="kicker">Meet the Founder</span>
+          <h2>Muhammad Zamran</h2>
+          <p class="founder-role">Founder – WheelMart</p>
+          <p class="mt-4 text-muted">Muhammad Zamran is the founder of WheelMart and the visionary behind its digital transformation. With a passion for technology and the automotive industry, he established WheelMart to provide customers with a professional, secure, and user-friendly vehicle marketplace. His goal is to bridge the gap between traditional vehicle dealerships and modern online experiences, delivering a platform built on trust, quality, and innovation.</p>
+          <p class="mt-3 text-muted">WheelMart is proudly powered by Qazi Motors, combining digital innovation with an established legacy in the automotive business.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA band ─────────────────────────────────────────── -->
+    <!-- ── Why choose WheelMart (owner content) ────────────── -->
+    <section class="section band--surface">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Why Choose WheelMart?</span>
+          <h2>Where Trust Drives Every Journey.</h2>
+        </div>
+        <div class="why-list">
+          <article class="why-item reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2.2 2.2L15.5 9"/></svg>
+            </div>
+            <div>
+              <h3>Trusted Platform</h3>
+              <p>Buy and sell vehicles with confidence through a marketplace built on transparency, reliability, and customer trust.</p>
+            </div>
+          </article>
+          <article class="why-item reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11"/><path d="M3.5 11h17a1 1 0 0 1 1 1v4.5a1 1 0 0 1-1 1H20"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+            </div>
+            <div>
+              <h3>Powered by Qazi Motors</h3>
+              <p>Benefit from the experience and reputation of Qazi Motors, bringing years of automotive expertise to every transaction.</p>
+            </div>
+          </article>
+          <article class="why-item reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-2.5L17 22l-1.5-7.5"/><path d="M10 8.5l1.5 1.5L14.5 7"/></svg>
+            </div>
+            <div>
+              <h3>Verified Vehicle Listings</h3>
+              <p>We focus on providing accurate, detailed, and reliable vehicle information to help you make informed decisions.</p>
+            </div>
+          </article>
+          <article class="why-item reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14s1.3 2 3.5 2 3.5-2 3.5-2"/><path d="M9 10h.01M15 10h.01"/></svg>
+            </div>
+            <div>
+              <h3>User-Friendly Experience</h3>
+              <p>Our modern and intuitive platform makes browsing, comparing, and finding the perfect vehicle quick and effortless.</p>
+            </div>
+          </article>
+          <article class="why-item reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4a5 5 0 1 1 7.5-6.6 5 5 0 1 1 7.5 6.6z"/></svg>
+            </div>
+            <div>
+              <h3>Customer-Centric Service</h3>
+              <p>Your satisfaction is our priority. We are committed to delivering professional support and a smooth buying and selling experience.</p>
+            </div>
+          </article>
+          <article class="why-item reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </div>
+            <div>
+              <h3>Secure &amp; Transparent</h3>
+              <p>We promote honest listings and clear communication, creating a safe environment for both buyers and sellers.</p>
+            </div>
+          </article>
+          <article class="why-item reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 4 10.5c-.8.7-1 1.5-1 2.5h-6c0-1-.2-1.8-1-2.5A6 6 0 0 1 12 3z"/></svg>
+            </div>
+            <div>
+              <h3>Driven by Innovation</h3>
+              <p>Founded by Muhammad Zamran, WheelMart combines modern technology with trusted automotive expertise to shape the future of online vehicle marketplaces.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band--cta">
+      <div class="container reveal">
+        <h2>Have Questions?</h2>
+        <p>Founded by Muhammad Zamran. Powered by Qazi Motors. Driven by Trust.</p>
+        <a href="contact.html" class="btn btn--primary btn--lg">Get in Touch</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark">
+            <img src="assets/images/brand-mark.png" alt="" aria-hidden="true">
+          </span>
+          <span>Wheel<em>Mart</em></span>
+        </a>
+        <img class="footer-logo" src="assets/images/logo.png" alt="WheelMart — Powered by Qazi Motors">
+        <p>A modern vehicle marketplace founded by Muhammad Zamran — proudly powered by Qazi Motors.</p>
+        <span class="footer-tagline">Buy. Sell. Drive.</span>
+        <div class="footer-social">
+          <a href="https://github.com/muhammadzamran" target="_blank" rel="noopener" aria-label="WheelMart on GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8A10.4 10.4 0 0 0 8.7 22.1c.5.1.7-.2.7-.5v-1.9c-2.9.6-3.5-1.3-3.5-1.3-.5-1.2-1.1-1.5-1.1-1.5-1-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.1 3.1.9.1-.7.4-1.1.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2 1.1-2.8-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.4.2 2.5.1 2.8.7.8 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.4 10.4 0 0 0 12 1.8z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/muhammad-zamran-7a843a399" target="_blank" rel="noopener" aria-label="Muhammad Zamran on LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8.1 18.7H5.2V9.7h2.9v9zM6.6 8.5a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zm12.1 10.2h-2.9v-4.4c0-1.1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3v4.5H9.7v-9h2.8v1.2h.1a3.1 3.1 0 0 1 2.8-1.5c3 0 3.5 2 3.5 4.5v4.8z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="vehicles.html">Vehicles</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Admin Login</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zamran.qaxi@gmail.com" target="_blank" rel="noopener">zamran.qaxi@gmail.com</a>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8A10.4 10.4 0 0 0 8.7 22.1c.5.1.7-.2.7-.5v-1.9c-2.9.6-3.5-1.3-3.5-1.3-.5-1.2-1.1-1.5-1.1-1.5-1-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.1 3.1.9.1-.7.4-1.1.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2 1.1-2.8-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.4.2 2.5.1 2.8.7.8 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.4 10.4 0 0 0 12 1.8z"/></svg>
+            <a href="https://github.com/muhammadzamran" target="_blank" rel="noopener">github.com/muhammadzamran</a>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8.1 18.7H5.2V9.7h2.9v9zM6.6 8.5a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zm12.1 10.2h-2.9v-4.4c0-1.1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3v4.5H9.7v-9h2.8v1.2h.1a3.1 3.1 0 0 1 2.8-1.5c3 0 3.5 2 3.5 4.5v4.8z"/></svg>
+            <a href="https://www.linkedin.com/in/muhammad-zamran-7a843a399" target="_blank" rel="noopener">Muhammad Zamran</a>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Based in Quetta, Pakistan</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 WheelMart — Buy. Sell. Drive.</span>
+        <span class="footer-credit">Developed By Muhammad Zamran - 8673</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/api.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/components/navbar.js"></script>
+  <script src="js/pages/about.js"></script>
+  <script src="js/data/assistant-intents.js"></script>
+  <script src="js/components/ai-assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# ── Dependencies ──────────────────────────────────────────────
+node_modules/
+
+# ── Environment (secrets are NEVER committed) ────────────────
+# Catch-all for every local variant (.env.local, .env.test, .env.production…)
+# while keeping the placeholder-only example that IS committed.
+.env
+.env.*
+!.env.example
+
+# ── Runtime upload artifacts (folder structure kept) ─────────
+# Uploaded images are user data, not source. The folders themselves are kept
+# via .gitkeep so a fresh clone still has the directories the app writes to.
+uploads/vehicles/*
+!uploads/vehicles/.gitkeep
+uploads/team/*
+!uploads/team/.gitkeep
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+
+# ── Temporary / test artifacts ───────────────────────────────
+*.tmp
+*.bak
+*.orig
+coverage/
+.nyc_output/
+
+# ── OS / editor noise ────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
