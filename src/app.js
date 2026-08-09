@@ -47,6 +47,14 @@ function createApp() {
 
   // 1. Security headers. crossOriginEmbedderPolicy stays off so the Google
   //    Maps embed on the Contact page keeps working.
+  // Behind a reverse proxy (Vercel and most hosts) Express sees the internal
+  // HTTP hop, so `secure` cookies would never be sent and admin login would
+  // silently fail. Trusting the first proxy makes req.protocol report https.
+  // Only enabled in production: locally there is no proxy.
+  if (env.isProduction) {
+    app.set('trust proxy', 1);
+  }
+
   // Helmet's default CSP is kept, with one addition: `blob:` in img-src.
   // The admin image manager previews chosen files via URL.createObjectURL()
   // before they are uploaded, and those blob: URLs are otherwise blocked.
@@ -106,13 +114,19 @@ function createApp() {
     })
   );
 
-  // 5. Uploaded images (Multer writes here — fully wired in Phase 9).
-  app.use(
-    '/uploads',
-    express.static(path.join(__dirname, '..', 'uploads'), {
-      maxAge: env.isProduction ? '7d' : 0
-    })
-  );
+  // 5. Uploaded images.
+  //    Local development serves them from disk, exactly as before.
+  //    When Blob storage is enabled (production), images live at absolute
+  //    Blob URLs instead and there is no local directory to serve, so the
+  //    static mount is skipped rather than pointing at a read-only path.
+  if (!env.blob.enabled) {
+    app.use(
+      '/uploads',
+      express.static(path.join(__dirname, '..', 'uploads'), {
+        maxAge: env.isProduction ? '7d' : 0
+      })
+    );
+  }
 
   // 6. Static frontend (pages built in Phase 4).
   app.use(express.static(path.join(__dirname, '..', 'public')));

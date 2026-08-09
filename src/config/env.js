@@ -35,7 +35,14 @@ const env = {
     port: parseInt(process.env.DB_PORT || '3306', 10),
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
-    name: process.env.DB_NAME || 'wheelmart'
+    name: process.env.DB_NAME || 'wheelmart',
+
+    /**
+     * Managed MySQL providers (Aiven and similar) require TLS. Local XAMPP
+     * does not, so this stays off unless DB_SSL=true is set — which means
+     * localhost behaviour is completely unchanged.
+     */
+    ssl: String(process.env.DB_SSL || '').toLowerCase() === 'true'
   },
 
   // Development falls back to a clearly-labelled secret so the project can
@@ -57,6 +64,20 @@ const env = {
    * mailer then degrades gracefully: replies are still saved to the database
    * and marked "pending" instead of failing.
    */
+  /**
+   * Vercel Blob is used for uploaded images in production, because a
+   * serverless filesystem cannot persist them. The token is injected
+   * automatically by Vercel when a Blob store is connected; when it is
+   * absent (i.e. locally) uploads fall back to the existing local disk
+   * storage, so nothing about local development changes.
+   */
+  blob: {
+    token: process.env.BLOB_READ_WRITE_TOKEN || '',
+    get enabled() {
+      return Boolean(this.token);
+    }
+  },
+
   smtp: {
     host: process.env.SMTP_HOST || '',
     port: parseInt(process.env.SMTP_PORT || '587', 10),

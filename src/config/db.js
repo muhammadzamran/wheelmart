@@ -15,16 +15,32 @@
 const mysql = require('mysql2/promise');
 const env = require('./env');
 
-const pool = mysql.createPool({
+/**
+ * Serverless platforms freeze a container between requests and may run many
+ * containers at once, so a large per-container pool multiplies quickly and can
+ * exhaust the database's connection limit. A small pool is correct there;
+ * locally the original size is kept so nothing about XAMPP development changes.
+ */
+const connectionLimit = env.isProduction ? 2 : 10;
+
+const poolOptions = {
   host: env.db.host,
   port: env.db.port,
   user: env.db.user,
   password: env.db.password,
   database: env.db.name,
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit,
   queueLimit: 0,
   dateStrings: true // DATE/DATETIME arrive as plain strings — simple JSON APIs
-});
+};
+
+// Managed MySQL (Aiven and similar) requires TLS. Enabled only when
+// DB_SSL=true, so local XAMPP connects exactly as before.
+if (env.db.ssl) {
+  poolOptions.ssl = { rejectUnauthorized: true };
+}
+
+const pool = mysql.createPool(poolOptions);
 
 module.exports = pool;
