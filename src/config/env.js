@@ -42,7 +42,16 @@ const env = {
      * does not, so this stays off unless DB_SSL=true is set — which means
      * localhost behaviour is completely unchanged.
      */
-    ssl: String(process.env.DB_SSL || '').toLowerCase() === 'true'
+    ssl: String(process.env.DB_SSL || '').toLowerCase() === 'true',
+
+    /**
+     * CA certificate for the managed database, as a PEM string.
+     *
+     * Environment variables cannot hold real newlines, so the value is stored
+     * with literal "\n" sequences and converted back here. Empty locally,
+     * where XAMPP needs no TLS at all.
+     */
+    sslCa: (process.env.DB_SSL_CA || '').replace(/\\n/g, '\n')
   },
 
   // Development falls back to a clearly-labelled secret so the project can
