@@ -64,7 +64,7 @@ function createApp() {
       contentSecurityPolicy: {
         useDefaults: true,
         directives: {
-          'img-src': ["'self'", 'data:', 'blob:'],'https://*.public.blob.vercel-storage.com'],
+          'img-src': ["'self'", 'data:', 'blob:'],'https://zfl3ghqm65zjyue1.public.blob.vercel-storage.com'],
           // The contact page embeds a Google Maps iframe. Without an explicit
           // frame-src, Helmet falls back to default-src 'self' and blocks it.
           'frame-src': ["'self'", 'https://www.google.com', 'https://maps.google.com']
