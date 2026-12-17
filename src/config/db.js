@@ -21,7 +21,7 @@ const env = require('./env');
  * exhaust the database's connection limit. A small pool is correct there;
  * locally the original size is kept so nothing about XAMPP development changes.
  */
-const connectionLimit = env.isProduction ? 2 : 10;
+const connectionLimit = env.isProduction ? 1 : 10;
 
 const poolOptions = {
   host: env.db.host,
@@ -31,6 +31,8 @@ const poolOptions = {
   database: env.db.name,
   waitForConnections: true,
   connectionLimit,
+  maxIdle: connectionLimit, // never keep more idle connections than the limit
+  idleTimeout: 10000,       // release idle connections after 10 s (frees Aiven slots)
   queueLimit: 0,
   dateStrings: true // DATE/DATETIME arrive as plain strings — simple JSON APIs
 };
