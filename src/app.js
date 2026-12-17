@@ -25,6 +25,7 @@ const session = require('express-session');
 const MySQLStore = require('express-mysql-session')(session);
 
 const env = require('./config/env');
+const pool = require('./config/db'); // shared MySQL pool (also used by the session store)
 const categoriesRoutes = require('./routes/categories.routes');
 const vehiclesRoutes = require('./routes/vehicles.routes');
 const contactRoutes = require('./routes/contact.routes');
@@ -87,16 +88,17 @@ function createApp() {
   app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 
   // 4. Sessions persisted in MySQL — survive restarts and work on any host.
-  const sessionStore = new MySQLStore({
-    host: env.db.host,
-    port: env.db.port,
-    user: env.db.user,
-    password: env.db.password,
-    database: env.db.name,
-    createDatabaseTable: true,
-    clearExpired: true,
-    checkExpirationInterval: 15 * 60 * 1000
-  });
+  //    The store REUSES the shared pool from config/db.js instead of opening
+  //    its own connections, so the total stays within the pool's limit (and
+  //    inherits its SSL settings). clearExpired is off because a background
+  //    timer is meaningless in a serverless function.
+  const sessionStore = new MySQLStore(
+    {
+      createDatabaseTable: true,
+      clearExpired: false
+    },
+    pool
+  );
 
   app.use(
     session({
